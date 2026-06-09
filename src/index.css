@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#070B14;
+  color:white;
+  overflow-x:hidden;
+  font-family:Inter,sans-serif;
+}
+
+/* Background Glow */
+
+body::before{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:#06b6d4;
+  filter:blur(250px);
+  opacity:.12;
+  top:-150px;
+  right:-150px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  width:600px;
+  height:600px;
+  background:#7c3aed;
+  filter:blur(250px);
+  opacity:.10;
+  bottom:-200px;
+  left:-200px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* Premium Cards */
+
+.dashboard-card{
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,.30);
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.dashboard-card:hover{
+
+  transform:
+    translateY(-8px);
+
+  border-color:
+    rgba(34,211,238,.40);
+
+  box-shadow:
+    0 20px 40px rgba(34,211,238,.12),
+    0 0 40px rgba(34,211,238,.08);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#070B14;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#1e293b;
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#22d3ee;
+}
+
+/* Selection */
+
+::selection{
+  background:#22d3ee;
+  color:black;
+}
